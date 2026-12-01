@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "773915482296",
+    "project_id": "echoboard-3ffee",
+    "storage_bucket": "echoboard-3ffee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:773915482296:android:fd34397b77dbec0e3cfc4d",
+        "android_client_info": {
+          "package_name": "com.example.echo_board"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAniG8tPP9t9purepovgia3h996yo3J66s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

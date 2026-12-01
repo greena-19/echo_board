@@ -1,0 +1,103 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn()
+        && request.auth.uid == uid;
+    }
+
+    function validText(text) {
+      return text is string
+        && text.size() >= 1
+        && text.size() <= 500
+        && text.matches('(?s).*\\S.*');
+    }
+
+    function userProfile() {
+      return get(
+        /databases/$(database)/documents/users/$(request.auth.uid)
+      ).data;
+    }
+
+    match /users/{uid} {
+
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasAll([
+          'uid',
+          'firstName',
+          'lastName',
+          'role',
+          'registrationDateTime'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid',
+          'firstName',
+          'lastName',
+          'role',
+          'registrationDateTime'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.firstName is string
+        && request.resource.data.lastName is string
+        && request.resource.data.firstName.size() >= 2
+        && request.resource.data.lastName.size() >= 2
+        && request.resource.data.role == 'member'
+        && request.resource.data.registrationDateTime
+           == request.time;
+
+      allow update, delete: if false;
+    }
+
+    match /messages/{messageId} {
+
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'text',
+          'authorUid',
+          'authorName',
+          'createdAt',
+          'editedAt',
+          'schemaVersion'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'text',
+          'authorUid',
+          'authorName',
+          'createdAt',
+          'editedAt',
+          'schemaVersion'
+        ])
+        && validText(request.resource.data.text)
+        && request.resource.data.authorUid
+           == request.auth.uid
+        && request.resource.data.authorName
+           == userProfile().firstName
+              + ' ' + userProfile().lastName
+        && request.resource.data.createdAt
+           == request.time
+        && request.resource.data.editedAt == null
+        && request.resource.data.schemaVersion is int
+        && request.resource.data.schemaVersion == 2;
+
+      allow update: if isOwner(resource.data.authorUid)
+        && request.resource.data.diff(resource.data)
+           .affectedKeys()
+           .hasOnly(['text', 'editedAt'])
+        && validText(request.resource.data.text)
+        && request.resource.data.editedAt
+           == request.time;
+
+      allow delete: if isOwner(resource.data.authorUid);
+    }
+  }
+}

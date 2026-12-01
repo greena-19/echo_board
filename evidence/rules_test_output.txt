@@ -1,0 +1,22 @@
+[32m✔ Signed-out read is denied [90m(131.748959ms)[39m[39m
+[2026-12-01T20:30:20.995Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x8c82e0e9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L92:24 for 'update' @ L92, false for 'update' @ L92
+[32m✔ Cross-user update is denied [90m(18.985166ms)[39m[39m
+[2026-12-01T20:30:21.012Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x8c82e0ea error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L100:24 for 'delete' @ L100, false for 'delete' @ L100
+[32m✔ Cross-user delete is denied [90m(15.9015ms)[39m[39m
+[2026-12-01T20:30:21.039Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x8c82e0eb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L63:24 for 'create' @ L63, evaluation error at L92:24 for 'update' @ L92, false for 'create' @ L63
+[32m✔ Forged authorUid is denied [90m(27.730333ms)[39m[39m
+[32m✔ Correct-author CRUD is allowed [90m(49.258208ms)[39m[39m
+[2026-12-01T20:30:21.114Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x8c82e0ee error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L63:24 for 'create' @ L63, evaluation error at L92:24 for 'update' @ L92, false for 'create' @ L63
+[32m✔ Empty message is denied [90m(24.7885ms)[39m[39m
+[34mℹ tests 6[39m
+[34mℹ suites 0[39m
+[34mℹ pass 6[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 417.449792[39m
